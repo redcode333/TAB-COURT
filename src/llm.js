@@ -8,7 +8,7 @@ export const PRESETS = {
   anthropic: { label: "Anthropic Claude", baseUrl: "https://api.anthropic.com/v1", model: "claude-haiku-4-5" },
   groq: { label: "Groq", baseUrl: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile" },
   openrouter: { label: "OpenRouter", baseUrl: "https://openrouter.ai/api/v1", model: "openai/gpt-4.1-mini" },
-  ollama: { label: "Ollama (local)", baseUrl: "http://localhost:11434/v1", model: "qwen2.5:7b" },
+  ollama: { label: "Ollama (local)", baseUrl: "http://localhost:11434/v1", model: "qwen2.5:3b" },
   custom: { label: "Custom / OpenUI Gateway", baseUrl: "", model: "" },
 };
 
@@ -26,6 +26,7 @@ export async function* streamChat({ baseUrl, apiKey, model, system, user, signal
       model,
       stream: true,
       temperature: 0.8,
+      ...(/localhost:11434|127\.0\.0\.1:11434/.test(baseUrl) ? { max_tokens: 1800 } : {}),
       messages: [{ role: "system", content: system }, { role: "user", content: user }],
     }),
   });

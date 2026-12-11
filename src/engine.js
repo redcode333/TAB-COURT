@@ -78,63 +78,56 @@ function toProps(node) {
   return node;
 }
 
-// Only lines that look like OpenUI Lang statements reach the parser. Local models sometimes wrap
-// output in markdown fences or add a chatty first line; those are dropped instead of breaking the parse.
+// Only OpenUI Lang statements reach the parser. Local models sometimes wrap output in markdown
+// fences, add a chatty first line, or wrap one long call across several lines. Fences and prose are
+// dropped; a wrapped statement is held until its brackets balance outside strings, then committed whole.
 const isStatement = (line) => /^[A-Za-z_$][\w$]*\s*=/.test(line.trim());
-// A statement can span lines (models wrap long calls). It is complete when its brackets balance
-// outside strings. A column-0 "name =" line always starts a new statement, so a model that forgets
-// a closing bracket can't swallow the rest of the trial.
-const STARTS_AT_COLUMN_0 = /^[A-Za-z_$][\w$]*\s*=/;
+
+function depth(text) {
+  let d = 0, q = null;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === "\\") i++; else if (c === q) q = null; continue; }
+    if (c === '"' || c === "'") q = c;
+    else if (c === "(" || c === "[" || c === "{") d++;
+    else if (c === ")" || c === "]" || c === "}") d--;
+  }
+  return { d, open: q !== null };
+}
 
 export function createEngine() {
   const streaming = createStreamingParser(schema, "Docket");
   const oneShot = createParser(schema, "Docket");
-  let source = "", buffer = "", clean = "", pending = "";
-  let depth = 0;
+  let source = "", buffer = "", clean = "", held = "";
   let meta = { errors: [] };
   const raw = new Map();
   const dropped = [];
 
-  const flush = () => {
-    if (!pending) return;
-    clean += pending + "\n";
-    raw.set(/^([A-Za-z_$][\w$]*)/.exec(pending)[1], pending);
-    pending = ""; depth = 0;
-  };
-  const scanBrackets = (line) => {
-    let inStr = false;
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i];
-      if (inStr) { if (ch === "\\") i++; else if (ch === '"') inStr = false; continue; }
-      if (ch === '"') inStr = true;
-      else if (ch === "(" || ch === "[" || ch === "{") depth++;
-      else if (ch === ")" || ch === "]" || ch === "}") depth--;
-    }
-  };
-  const takeLine = (rawLine) => {
-    const line = rawLine.replace(/\s+$/, "");
-    if (!line.trim()) { if (pending) pending += "\n"; return; }
-    const startsNew = pending ? STARTS_AT_COLUMN_0.test(line) : isStatement(line);
-    if (startsNew) flush();
-    if (!pending) {
-      if (!isStatement(line)) { if (!line.trim().startsWith("```")) dropped.push(line.trim()); return; }
-      pending = line.trim();
-    } else {
-      pending += "\n" + line;
-    }
-    scanBrackets(line);
-    if (depth <= 0) flush();
+  const commit = (stmt) => {
+    clean += stmt + "\n";
+    raw.set(/^([A-Za-z_$][\w$]*)/.exec(stmt)[1], stmt);
   };
   const commitLines = () => {
     let i;
     while ((i = buffer.indexOf("\n")) >= 0) {
-      const line = buffer.slice(0, i);
+      const line = buffer.slice(0, i).trim();
       buffer = buffer.slice(i + 1);
-      takeLine(line);
+      if (!line) continue;
+      if (held) {
+        held += " " + line;
+        const b = depth(held);
+        if (b.d <= 0 && !b.open) { commit(held); held = ""; }
+        continue;
+      }
+      if (!isStatement(line)) { if (!line.startsWith("```")) dropped.push(line); continue; }
+      const b = depth(line);
+      if (b.d > 0 || b.open) held = line; else commit(line);
     }
   };
-  // the statement still streaming: a finished multi-line prefix plus the partial last line
-  const partialLine = () => (pending ? pending + "\n" + buffer : isStatement(buffer) ? buffer : "");
+  const partialLine = () => {
+    const tail = (held ? held + " " : "") + buffer.trim();
+    return isStatement(tail) ? tail : "";
+  };
 
   return {
     feed(chunk) {
@@ -144,7 +137,7 @@ export function createEngine() {
     },
     end() {
       if (buffer.trim()) { buffer += "\n"; commitLines(); }
-      flush();
+      if (held) { commit(held); held = ""; }
       streaming.set(clean, true);
     },
     get source() { return source; },

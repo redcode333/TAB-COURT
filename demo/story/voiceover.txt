@@ -1,0 +1,13 @@
+TAB COURT - voiceover script (about 70 seconds)
+Tone: calm, warm, unhurried, a little tired at first, relieved at the end.
+
+[0:00.0]  It's almost midnight. The assignment's due tomorrow. And I have eighty-seven tabs open.
+[0:07.0]  I told myself I'd read them later. I didn't.
+[0:12.5]  Every tab manager just gives me another list to sort.
+[0:17.5]  So I built Tab Court. Every tab gets a trial.
+[0:22.5]  One click, and the AI streams a courtroom for each tab, in OpenUI Lang. Charges, a defence, witnesses, and a sentence.
+[0:33.0]  Flip any case to see the exact OpenUI Lang that built it.
+[0:39.5]  And the AI can't lie. The Clerk checks every claim against my real browser, and strikes anything false.
+[0:48.5]  Then I hold the gavel. Burn the duplicate. Pin the job post. Sentence the rest.
+[0:56.5]  Eighty-seven tabs, down to the ones that matter. Back to the assignment.
+[1:03.0]  Tab Court. Built with OpenUI. It even runs offline with Ollama.

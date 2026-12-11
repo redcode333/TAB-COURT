@@ -1,0 +1,68 @@
+{
+  "voice": "en-US-AvaNeural",
+  "rate": "-8%",
+  "pitch": "-2Hz",
+  "lead_in": 0.35,
+  "scenes": [
+    {
+      "id": "s1-midnight",
+      "start": 0.0,
+      "dur": 7.0,
+      "vo": "It's almost midnight. The assignment's due tomorrow. And I have eighty-seven tabs open."
+    },
+    {
+      "id": "s2-later",
+      "start": 7.0,
+      "dur": 5.5,
+      "vo": "I told myself I'd read them later. I didn't."
+    },
+    {
+      "id": "s3-lists",
+      "start": 12.5,
+      "dur": 5.0,
+      "vo": "Every tab manager just gives me another list to sort."
+    },
+    {
+      "id": "s4-idea",
+      "start": 17.5,
+      "dur": 5.0,
+      "vo": "So I built Tab Court. Every tab gets a trial."
+    },
+    {
+      "id": "s5-stream",
+      "start": 22.5,
+      "dur": 10.5,
+      "vo": "One click, and the AI streams a courtroom for each tab, in OpenUI Lang. Charges, a defence, witnesses, and a sentence."
+    },
+    {
+      "id": "s6-flip",
+      "start": 33.0,
+      "dur": 6.5,
+      "vo": "Flip any case to see the exact OpenUI Lang that built it."
+    },
+    {
+      "id": "s7-clerk",
+      "start": 39.5,
+      "dur": 9.0,
+      "vo": "And the AI can't lie. The Clerk checks every claim against my real browser, and strikes anything false."
+    },
+    {
+      "id": "s8-gavel",
+      "start": 48.5,
+      "dur": 8.0,
+      "vo": "Then I hold the gavel. Burn the duplicate. Pin the job post. Sentence the rest."
+    },
+    {
+      "id": "s9-back",
+      "start": 56.5,
+      "dur": 6.5,
+      "vo": "Eighty-seven tabs, down to the ones that matter. Back to the assignment."
+    },
+    {
+      "id": "s10-outro",
+      "start": 63.0,
+      "dur": 6.5,
+      "vo": "Tab Court. Built with OpenUI. It even runs offline with Ollama."
+    }
+  ]
+}

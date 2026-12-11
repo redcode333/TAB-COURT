@@ -17,6 +17,7 @@ const state = {
   order: [],
   sentenced: new Map(),  // tabId -> verdict
   clerkSeen: new Set(),
+  stamped: new Set(),
   stats: { burn: 0, pardon: 0, exile: 0, probation: 0 },
   abort: null,
   streaming: false,
@@ -227,10 +228,17 @@ function render() {
     const sig = JSON.stringify(trial, (k, v) => (k === "facts" ? undefined : v));
     if (!el) { el = document.createElement("article"); el.dataset.slot = idx; docket.appendChild(el); }
     if (el.dataset.sig !== sig) {
-      el.className = el.classList.contains("flipped") ? "case flipped" : "case";
+      // only the first render of a case file animates in; later streaming updates swap content in place
+      const settled = el.dataset.rendered === "1";
+      el.className = "case" + (el.classList.contains("flipped") ? " flipped" : "") + (settled ? " settled" : "");
       el.dataset.tab = trial.tabId;
       el.dataset.sig = sig;
       el.innerHTML = trialHtml(trial, caseNo);
+      el.dataset.rendered = "1";
+      el.querySelectorAll(".stamp-struck").forEach((st) => {
+        const key = `${trial.tabId}:${st.parentElement.querySelector(".lbl")?.textContent}`;
+        if (state.stamped.has(key)) st.classList.add("seen"); else state.stamped.add(key);
+      });
     }
     state.trials.set(trial.tabId, { el, trial });
   });
@@ -260,16 +268,16 @@ async function convene({ sample }) {
   if (!docket.length) { toast("No tabs to try. Your browser is innocent."); return; }
   state.facts = new Map(docket.map((d) => [d.id, d]));
   state.parser = createEngine();
-  state.trials.clear(); state.sentenced.clear(); state.clerkSeen.clear();
+  state.trials.clear(); state.sentenced.clear(); state.clerkSeen.clear(); state.stamped.clear();
   $("docket").innerHTML = ""; $("clerk").innerHTML = ""; $("docket-note").textContent = "";
   $("lobby").hidden = true; $("session").hidden = false;
   $("tagline").textContent = state.live ? "Court is in session. These are your real tabs." : "Sample trial. Nothing real will close.";
 
   const settings = await loadSettings();
-  if (!sample && settings.provider === "ollama" && docket.length > 12) {
-    docket.length = 12;
+  if (!sample && settings.provider === "ollama" && docket.length > 5) {
+    docket.length = 5;
     state.facts = new Map(docket.map((d) => [d.id, d]));
-    logClerk({ level: "info", text: "Local model: trying the 12 most suspicious tabs so the prompt fits its context window." });
+    logClerk({ level: "info", text: "Local model: trying the 5 most suspicious tabs so it stays fast and light on memory." });
   }
   const useAI = !sample && (settings.apiKey || settings.provider === "ollama") && settings.baseUrl;
   state.abort = new AbortController();

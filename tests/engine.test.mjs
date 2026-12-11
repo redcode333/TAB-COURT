@@ -51,3 +51,14 @@ assert.ok(mid.trials[0].charges.pending, "unstreamed charges should be pending")
 const chatty = run("Sure! Here is the court:\n```\n" + prosecute(docket) + "```\n", true);
 assert.strictEqual(chatty.roots().committed.trials.length, 9);
 console.log("ALL ENGINE TESTS PASSED");
+
+// a local model wrapping one call across lines
+const wrapped = createEngine();
+const lines = prosecute(docket).split("\n");
+const t1c = lines.findIndex((l) => l.startsWith("t1c ="));
+lines[t1c] = lines[t1c].replace(/, "/g, ',\n  "');
+wrapped.feed(lines.join("\n")); wrapped.end();
+const wr = wrapped.roots().committed;
+assert.strictEqual(wr.trials.length, 9);
+assert.ok(Array.isArray(wr.trials[0].charges) && wr.trials[0].charges[0].__c === "Charge", "wrapped statement should parse whole");
+console.log("WRAPPED STATEMENT OK");
