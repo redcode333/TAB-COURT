@@ -1,0 +1,19 @@
+{
+  "name": "tab-court",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Every tab gets a trial. Generative courtrooms streamed in OpenUI Lang.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/engine.test.mjs",
+    "test:ollama": "node tests/ollama-smoke.mjs"
+  },
+  "dependencies": {
+    "@openuidev/lang-core": "latest",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

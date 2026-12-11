@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tab Court</title>
+  <link rel="icon" href="icons/icon48.png" />
+  <link rel="stylesheet" href="court.css" />
+</head>
+<body>
+  <canvas id="embers" aria-hidden="true"></canvas>
+
+  <header class="bench">
+    <div class="brand">
+      <span class="gavel" aria-hidden="true">⚖</span>
+      <div>
+        <h1>TAB COURT</h1>
+        <p class="tagline" id="tagline">Every tab gets a trial. You're the judge. The guilty burn.</p>
+      </div>
+    </div>
+    <div class="stats" id="stats">
+      <div><b id="s-docket">0</b><span>on trial</span></div>
+      <div class="burn"><b id="s-burn">0</b><span>burned</span></div>
+      <div class="pardon"><b id="s-pardon">0</b><span>pardoned</span></div>
+      <div class="exile"><b id="s-exile">0</b><span>exiled</span></div>
+      <div class="probation"><b id="s-probation">0</b><span>probation</span></div>
+    </div>
+    <div class="controls">
+      <button id="btn-source" class="ghost" title="Watch the OpenUI Lang stream and the Clerk's log">⟨/⟩ Court record</button>
+      <button id="btn-settings" class="ghost" title="AI settings">⚙</button>
+    </div>
+  </header>
+
+  <section id="lobby" class="lobby">
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="floor"></div>
+      <div class="orbit" id="orbit"></div>
+      <div class="bench3d">
+        <div class="b-face b-front"><span>⚖</span><b>THE BENCH</b></div>
+        <div class="b-face b-top"></div>
+        <div class="b-face b-left"></div>
+        <div class="b-face b-right"></div>
+      </div>
+      <div class="gavel3d" id="gavel3d"><div class="g-head"></div><div class="g-handle"></div></div>
+      <div class="shock" id="shock"></div>
+    </div>
+    <div class="summons">
+      <p class="eyebrow" id="lobby-eyebrow">Court is in recess</p>
+      <h2 id="lobby-title">You have <span id="tab-count">…</span> tabs open.</h2>
+      <p class="lede" id="lobby-lede">Each one will stand trial. The AI streams a courtroom for every tab in <b class="ou">OpenUI Lang</b>: charges, defence, witnesses, and a sentence. You hold the gavel.</p>
+      <div class="lobby-actions">
+        <button id="btn-convene" class="primary">🔨 Convene the court</button>
+        <button id="btn-sample" class="ghost">Watch a sample trial</button>
+      </div>
+      <p class="fineprint" id="mode-note"></p>
+      <div class="powered"><span class="dot"></span> Generative UI streamed in <b>OpenUI Lang</b> · verified by the Clerk</div>
+    </div>
+  </section>
+
+  <section id="session" class="session" hidden>
+    <div class="session-bar">
+      <div class="note-wrap">
+        <p class="docket-note" id="docket-note"></p>
+        <div class="ticker" id="ticker"><span class="tk-badge">OpenUI Lang</span><code id="tk-line">waiting for the bench…</code><span class="tk-stats" id="tk-stats"></span></div>
+      </div>
+      <div class="session-actions">
+        <button id="btn-mass" class="primary" disabled>🔥 Mass sentencing</button>
+        <button id="btn-adjourn" class="ghost">Adjourn</button>
+      </div>
+    </div>
+    <div id="docket" class="docket" aria-live="polite"></div>
+  </section>
+
+  <aside id="graveyard" class="graveyard collapsed" hidden>
+    <h3 id="grave-toggle">🪦 The Graveyard <span id="grave-count" class="gcount">0</span> <small>appeals accepted · click to open</small></h3>
+    <div id="graves" class="graves"></div>
+  </aside>
+
+  <aside id="record" class="record" hidden>
+    <div class="record-head">
+      <h3>Court record</h3>
+      <button id="btn-record-close" class="ghost small">✕</button>
+    </div>
+    <p class="record-sub">Live OpenUI Lang stream from the bench</p>
+    <pre id="source" class="source"></pre>
+    <h4>Clerk's log</h4>
+    <ol id="clerk" class="clerk"></ol>
+  </aside>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings">
+      <h3>The bench's AI</h3>
+      <p class="fineprint">Any OpenAI-compatible endpoint works, including OpenUI Gateway. Your key is stored only in this browser and sent only to the provider you choose. Leave the key empty to use the offline prosecutor.</p>
+      <label>Provider <select id="f-provider"></select></label>
+      <label>Base URL <input id="f-base" placeholder="https://…/v1" /></label>
+      <label>Model <input id="f-model" /></label>
+      <label>API key <input id="f-key" type="password" autocomplete="off" placeholder="optional" /></label>
+      <div class="settings-actions">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button id="f-save" value="save" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="court.js"></script>
+</body>
+</html>

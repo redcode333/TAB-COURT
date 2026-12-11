@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Court",
+  "version": "1.0.0",
+  "description": "Every tab gets a trial. You're the judge. The guilty burn. Generative courtrooms streamed in OpenUI Lang.",
+  "action": {
+    "default_title": "Convene Tab Court",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "bookmarks",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
