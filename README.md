@@ -18,7 +18,7 @@ A Chrome extension where every open tab stands trial in a courtroom the AI build
 
 <img src="docs/lobby.jpg" alt="The 3D courtroom lobby" width="100%" />
 
-🎬 **[Watch the 70-second demo](demo/story/tab-court-demo-voiced.mp4)**
+🎬 **[Watch the 70-second demo](demo/story/v3/tab-court-demo-v3.mp4)**
 
 </div>
 

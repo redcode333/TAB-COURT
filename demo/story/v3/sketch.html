@@ -1,0 +1,206 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* notebook paper: plain white with a faint blue-grey grid, orange as the only accent */
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background-color:#fbfbfa;
+  background-image:linear-gradient(#e4e8ee 1px,transparent 1px),linear-gradient(90deg,#e4e8ee 1px,transparent 1px);
+  background-size:60px 60px;}
+svg{position:absolute;inset:0;width:1920px;height:1080px;}
+.ink{fill:none;stroke:#2a2420;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.ink.thick{stroke-width:9;}
+.hl{fill:#ffd84d;stroke:none;}
+.fill-ink{fill:#2a2420;}
+.orange{stroke:#ff6a1a;}
+.txt{font-family:'Segoe Print','Ink Free',cursive;fill:#2a2420;opacity:0;}
+.scene{display:none;}
+.scene.on{display:block;}
+</style></head>
+<body>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- ============ S1: midnight ============ -->
+  <g id="s1" class="scene" filter="url(#rough)">
+    <text id="s1-clock" class="txt" x="150" y="180" font-size="120">11:47 PM</text>
+    <path id="s1-lamp" class="ink" pathLength="1" d="M300 470 L360 300 L470 300 L430 470 Z M380 470 L380 560 M320 560 L440 560"/>
+    <path id="s1-desk" class="ink thick" pathLength="1" d="M180 820 L1560 820"/>
+    <path id="s1-head" class="ink" pathLength="1" d="M800 470 C800 390 880 380 900 440 C930 520 880 560 820 560 C760 560 740 520 800 470 Z"/>
+    <path id="s1-hair" class="ink" pathLength="1" d="M800 470 C790 420 840 395 880 405 C920 415 915 455 900 440"/>
+    <path id="s1-body" class="ink" pathLength="1" d="M735 560 C700 640 690 740 650 820 M880 560 C920 640 930 740 960 820"/>
+    <path id="s1-face" class="ink" pathLength="1" d="M800 480 L808 484 M860 480 L868 484 M812 520 C830 530 850 530 866 518"/>
+    <path id="s1-arms" class="ink" pathLength="1" d="M740 620 C790 700 860 690 930 670 M880 600 C900 640 920 650 940 640"/>
+    <path id="s1-laptop" class="ink thick" pathLength="1" d="M900 650 L1140 620 L1160 810 L920 820 Z M880 820 L1180 820"/>
+    <path id="s1-coffee" class="ink" pathLength="1" d="M1250 790 L1290 790 L1286 820 L1254 820 Z M1290 800 C1310 800 1310 815 1290 815"/>
+    <path id="s1-browser" class="ink thick" pathLength="1" d="M1240 260 L1800 260 L1800 760 L1240 760 Z M1240 310 L1800 310"/>
+    <g id="s1-tabs"></g>
+    <path id="s1-moon" class="ink" pathLength="1" d="M1560 150 C1500 170 1500 260 1580 250 C1540 230 1540 180 1560 150 Z"/>
+    <text id="s1-count" class="txt" x="1240" y="900" font-size="110">0 tabs open</text>
+  </g>
+
+  <!-- ============ S2: later ============ -->
+  <g id="s2" class="scene" filter="url(#rough)">
+    <path id="s2-head" class="ink" pathLength="1" d="M700 480 C700 380 800 360 860 420 C920 480 900 600 800 610 C700 620 700 540 700 480 Z"/>
+    <path id="s2-sad" class="ink" pathLength="1" d="M740 470 L770 480 M820 480 L850 470 M760 560 C780 540 810 540 830 560"/>
+    <path id="s2-tear" class="ink" pathLength="1" d="M860 530 C862 560 872 565 866 580 C858 592 848 580 854 566 C858 556 858 540 860 530"/>
+    <path id="s2-body" class="ink" pathLength="1" d="M660 610 C620 700 610 800 600 860 M840 610 C880 700 890 800 920 860"/>
+    <g id="s2-note">
+      <rect id="s2-note-rect" class="hl" x="1120" y="300" width="380" height="300" rx="8" transform="rotate(-4 1310 450)"/>
+      <text id="s2-note-txt" class="txt" x="1160" y="420" font-size="72" transform="rotate(-4 1310 450)">read later</text>
+    </g>
+    <path id="s2-strike" class="ink thick orange" pathLength="1" d="M1130 430 C1200 420 1300 440 1450 420 C1480 418 1490 425 1495 428"/>
+    <text id="s2-never" class="txt" x="1150" y="560" font-size="110" fill="#ff6a1a">never.</text>
+    <path id="s2-zz" class="ink" pathLength="1" d="M1000 300 C1050 280 1040 330 1000 320 M960 240 C1000 220 990 270 955 260"/>
+  </g>
+
+  <!-- ============ S3: lists ============ -->
+  <g id="s3" class="scene" filter="url(#rough)">
+    <path id="s3-person" class="ink" pathLength="1" d="M260 540 C260 470 330 460 350 520 C370 580 340 640 300 640 C260 640 250 600 260 540 Z M280 660 C250 760 240 830 230 900 M330 660 C360 760 370 830 380 900"/>
+    <path id="s3-bubble" class="ink" pathLength="1" d="M380 380 C380 330 430 330 470 330 L580 330 C610 330 620 350 600 370 C590 380 560 380 520 380 L420 420 L430 380 C400 380 380 380 380 380 Z"/>
+    <text id="s3-ugh" class="txt" x="430" y="370" font-size="48">ugh.</text>
+    <g id="s3-rows"></g>
+    <path id="s3-arrow" class="ink thick" pathLength="1" d="M1560 340 C1600 360 1640 420 1660 520 M1630 500 L1662 524 L1690 490"/>
+    <text id="s3-sort" class="txt" x="1500" y="260" font-size="70">sort sort sort</text>
+  </g>
+
+  <!-- ============ S4: idea ============ -->
+  <g id="s4" class="scene" filter="url(#rough)" transform="translate(0,-200)">
+    <path id="s4-pole" class="ink thick" pathLength="1" d="M960 220 L960 640 M880 880 L1040 880 M900 880 L960 640 L1020 880"/>
+    <path id="s4-beam" class="ink thick" pathLength="1" d="M680 300 L1240 300"/>
+    <path id="s4-leftstr" class="ink" pathLength="1" d="M680 300 L620 460 M680 300 L740 460 M600 460 C600 500 760 500 760 460 Z"/>
+    <path id="s4-rightstr" class="ink" pathLength="1" d="M1240 300 L1180 460 M1240 300 L1300 460 M1160 460 C1160 500 1320 500 1320 460 Z"/>
+    <path id="s4-gavel" class="ink thick" pathLength="1" d="M1420 560 L1700 470 M1420 530 L1450 600 L1410 630 L1380 560 Z"/>
+    <text id="s4-title" class="txt" x="560" y="1000" font-size="150">TAB COURT</text>
+    <text id="s4-tag" class="txt" x="700" y="1100" font-size="56">Every tab gets a trial.</text>
+  </g>
+
+  <!-- ============ S9: back to the assignment ============ -->
+  <g id="s9" class="scene" filter="url(#rough)">
+    <path id="s9-sun" class="ink" pathLength="1" d="M1620 160 m-70 0 a70 70 0 1 0 140 0 a70 70 0 1 0 -140 0 M1620 40 L1620 70 M1620 250 L1620 280 M1500 160 L1530 160 M1710 160 L1740 160"/>
+    <path id="s9-laptop" class="ink thick" pathLength="1" d="M520 360 L1400 360 L1400 760 L520 760 Z M440 780 L1480 780"/>
+    <path id="s9-doc" class="ink" pathLength="1" d="M620 450 L1000 450 M620 510 L1100 510 M620 570 L940 570 M620 630 L1050 630"/>
+    <path id="s9-check" class="ink thick orange" pathLength="1" d="M1180 470 L1220 520 L1300 400"/>
+    <text id="s9-done" class="txt" x="1100" y="680" font-size="64">done!</text>
+    <path id="s9-smile" class="ink" pathLength="1" d="M1000 240 C1030 260 1040 240 1040 230"/>
+    <path id="s9-face" class="ink" pathLength="1" d="M960 200 C960 150 1040 150 1040 200 C1040 240 960 240 960 200 Z"/>
+  </g>
+
+  <!-- ============ S10: outro ============ -->
+  <g id="s10" class="scene" filter="url(#rough)">
+    <path id="s10-hl" class="hl" d="M400 880 L1500 880 L1500 940 L400 940 Z"/>
+    <path id="s10-scales" class="ink thick" pathLength="1" d="M960 160 L960 480 M860 180 L1060 180 M860 180 L820 380 M860 180 L900 380 M780 380 C780 420 940 420 940 380 Z M1060 180 L1020 380 M1060 180 L1100 380 M980 380 C980 420 1140 420 1140 380 Z"/>
+    <text id="s10-title" class="txt" x="560" y="640" font-size="150">TAB COURT</text>
+    <rect id="p1" class="ink" x="200" y="740" width="540" height="90" rx="45" fill="none"/>
+    <rect id="p2" class="ink" x="790" y="740" width="660" height="90" rx="45" fill="none"/>
+    <rect id="p3" class="ink orange" x="1500" y="740" width="390" height="90" rx="45" fill="none"/>
+    <text id="t1" class="txt" x="235" y="800" font-size="42">Built with OpenUI</text>
+    <text id="t2" class="txt" x="825" y="800" font-size="42">Runs offline with Ollama</text>
+    <text id="t3" class="txt" x="1535" y="800" font-size="42" fill="#ff6a1a">#BurnTheChat</text>
+  </g>
+</svg>
+
+<script>
+const ease = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+
+// draw a path on: dashoffset goes 1 -> 0 over [a, b] seconds
+function draw(el, t, a, b) { if (!el) return; el.style.strokeDashoffset = String(1 - ease((t - a) / (b - a))); }
+// fade text in over [a, b]
+function fade(el, t, a, b) { if (!el) return; el.style.opacity = String(ease((t - a) / (b - a))); }
+const $ = (id) => document.getElementById(id);
+
+// hand-drawn text reveal: wipe from left to right by clip width
+function wipe(textEl, t, a, b) {
+  if (!textEl) return;
+  const k = ease((t - a) / (b - a));
+  textEl.style.opacity = k > 0 ? 1 : 0;
+  textEl.style.clipPath = `inset(-30% ${100 - k * 100}% -30% -5%)`;
+}
+
+// stroke colour helper so the sketch draws in "orange" accents
+function build() {
+  // S1 browser tabs: 14 small tab stripes on the browser bar
+  const tabs = $("s1-tabs");
+  for (let i = 0; i < 14; i++) {
+    const r = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const x = 1260 + i * 36;
+    r.setAttribute("d", `M${x} 272 L${x + 30} 272 L${x + 30} 300 L${x} 300 Z`);
+    r.setAttribute("class", "ink"); r.setAttribute("pathLength", "1"); r.id = "s1-tab" + i;
+    tabs.appendChild(r);
+  }
+  // S3 rows: 6 checkbox rows with a text line each
+  const rows = $("s3-rows");
+  for (let i = 0; i < 6; i++) {
+    const y = 300 + i * 110;
+    const box = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    box.setAttribute("d", `M820 ${y} L860 ${y} L860 ${y + 40} L820 ${y + 40} Z`);
+    box.setAttribute("class", "ink"); box.setAttribute("pathLength", "1"); box.id = `s3-box${i}`;
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    line.setAttribute("d", `M900 ${y + 20} C1000 ${y + 14} 1100 ${y + 26} 1260 ${y + 18}`);
+    line.setAttribute("class", "ink"); line.setAttribute("pathLength", "1"); line.id = `s3-line${i}`;
+    rows.appendChild(box); rows.appendChild(line);
+  }
+}
+build();
+
+function setScene(name, t) {
+  document.querySelectorAll(".scene").forEach((s) => s.classList.toggle("on", s.id === name));
+  const q = (id) => $(id);
+  if (name === "s1") {
+    draw(q("s1-lamp"), t, 0.0, 0.8);
+    draw(q("s1-desk"), t, 0.2, 1.0);
+    draw(q("s1-head"), t, 0.4, 1.2); draw(q("s1-hair"), t, 0.6, 1.2);
+    draw(q("s1-face"), t, 0.9, 1.4);
+    draw(q("s1-body"), t, 0.8, 1.6); draw(q("s1-arms"), t, 1.2, 2.0);
+    draw(q("s1-laptop"), t, 1.4, 2.2); draw(q("s1-coffee"), t, 1.8, 2.3);
+    draw(q("s1-browser"), t, 0.6, 2.2);
+    for (let i = 0; i < 14; i++) draw(q("s1-tab" + i), t, 2.0 + i * 0.12, 2.4 + i * 0.12);
+    draw(q("s1-moon"), t, 0.0, 0.7);
+    fade(q("s1-clock"), t, 0.1, 0.8);
+    const n = Math.round(87 * ease((t - 2.4) / 2.6));
+    q("s1-count").textContent = `${n} tabs open`;
+    fade(q("s1-count"), t, 2.2, 2.7);
+  }
+  if (name === "s2") {
+    draw(q("s2-head"), t, 0.0, 0.8); draw(q("s2-sad"), t, 0.4, 1.0);
+    draw(q("s2-body"), t, 0.2, 1.1); draw(q("s2-tear"), t, 1.2, 1.8);
+    draw(q("s2-note-rect"), t, 0.6, 1.2); fade(q("s2-note-txt"), t, 1.0, 1.4);
+    draw(q("s2-zz"), t, 0.4, 1.0);
+    draw(q("s2-strike"), t, 2.2, 2.9);
+    fade(q("s2-never"), t, 3.1, 3.5);
+  }
+  if (name === "s3") {
+    draw(q("s3-person"), t, 0.0, 0.9); draw(q("s3-bubble"), t, 0.6, 1.2); fade(q("s3-ugh"), t, 0.9, 1.3);
+    for (let i = 0; i < 6; i++) {
+      draw(q(`s3-box${i}`), t, 0.8 + i * 0.5, 1.2 + i * 0.5);
+      draw(q(`s3-line${i}`), t, 1.0 + i * 0.5, 1.6 + i * 0.5);
+    }
+    draw(q("s3-arrow"), t, 3.3, 4.2); fade(q("s3-sort"), t, 3.0, 3.6);
+  }
+  if (name === "s4") {
+    draw(q("s4-pole"), t, 0.0, 0.8); draw(q("s4-beam"), t, 0.3, 1.0);
+    draw(q("s4-leftstr"), t, 0.6, 1.3); draw(q("s4-rightstr"), t, 0.6, 1.3);
+    draw(q("s4-gavel"), t, 1.2, 2.0);
+    wipe(q("s4-title"), t, 1.6, 2.4); fade(q("s4-tag"), t, 2.6, 3.2);
+  }
+  if (name === "s9") {
+    draw(q("s9-laptop"), t, 0.0, 0.8); draw(q("s9-doc"), t, 0.4, 1.4);
+    draw(q("s9-check"), t, 1.5, 2.2); fade(q("s9-done"), t, 2.0, 2.5);
+    draw(q("s9-sun"), t, 0.0, 1.0);
+    draw(q("s9-face"), t, 1.0, 1.8); draw(q("s9-smile"), t, 1.6, 2.2);
+  }
+  if (name === "s10") {
+    draw(q("s10-scales"), t, 0.0, 1.2);
+    wipe(q("s10-title"), t, 0.8, 1.8);
+    draw(q("p1"), t, 2.0, 2.5); fade(q("t1"), t, 2.2, 2.7);
+    draw(q("p2"), t, 2.6, 3.1); fade(q("t2"), t, 2.8, 3.3);
+    draw(q("p3"), t, 3.2, 3.7); fade(q("t3"), t, 3.4, 3.9);
+  }
+}
+window.setScene = setScene;
+</script>
+</body></html>

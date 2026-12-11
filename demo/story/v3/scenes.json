@@ -1,0 +1,68 @@
+{
+    "voice":  "en-US-AvaNeural",
+    "rate":  "-8%",
+    "pitch":  "-2Hz",
+    "lead_in":  0.35,
+    "scenes":  [
+                   {
+                       "id":  "s1-midnight",
+                       "start":  0.0,
+                       "dur":  7.0,
+                       "vo":  "It\u0027s 11:47. Assignment due tomorrow. Eighty-seven tabs open. Oops."
+                   },
+                   {
+                       "id":  "s2-later",
+                       "start":  7.0,
+                       "dur":  5.5,
+                       "vo":  "I said I\u0027d read them later. Later never came."
+                   },
+                   {
+                       "id":  "s3-lists",
+                       "start":  12.5,
+                       "dur":  5.0,
+                       "vo":  "Tab managers just hand me another list. Nobody wants that."
+                   },
+                   {
+                       "id":  "s4-idea",
+                       "start":  17.5,
+                       "dur":  5.0,
+                       "vo":  "So I made a court. Every tab gets a trial."
+                   },
+                   {
+                       "id":  "s5-stream",
+                       "start":  22.5,
+                       "dur":  10.5,
+                       "vo":  "One click. The AI builds a courtroom for every tab, in OpenUI Lang. Charges, a defence, witnesses, a sentence."
+                   },
+                   {
+                       "id":  "s6-flip",
+                       "start":  33.0,
+                       "dur":  6.5,
+                       "vo":  "Want to see how it\u0027s built? Flip the case. Every line is right there."
+                   },
+                   {
+                       "id":  "s7-clerk",
+                       "start":  39.5,
+                       "dur":  9.0,
+                       "vo":  "And it can\u0027t lie. The Clerk checks every claim against my real browser. False? Stamped. Struck."
+                   },
+                   {
+                       "id":  "s8-gavel",
+                       "start":  48.5,
+                       "dur":  8.0,
+                       "vo":  "Now I hold the gavel. Burn the duplicate. Pardon the job post. Sentence the rest."
+                   },
+                   {
+                       "id":  "s9-back",
+                       "start":  56.5,
+                       "dur":  6.5,
+                       "vo":  "Eighty-seven tabs, down to the few that matter. Back to the assignment."
+                   },
+                   {
+                       "id":  "s10-outro",
+                       "start":  63.0,
+                       "dur":  6.5,
+                       "vo":  "Tab Court. Built with OpenUI. Runs offline with Ollama."
+                   }
+               ]
+}
