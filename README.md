@@ -9,7 +9,7 @@
 A Chrome extension where every open tab stands trial in a courtroom the AI builds live, in **OpenUI Lang**.
 
 [![OpenUI](https://img.shields.io/badge/built%20with-OpenUI-ff6a1a?style=flat-square)](https://www.openui.com/)
-[![Burn The Chat](https://img.shields.io/badge/%23BurnTheChat-Wildcard-c8321e?style=flat-square)](https://www.burnthechat.com/)
+[![Burn The Chat](https://img.shields.io/badge/%23BurnTheChat-Application-c8321e?style=flat-square)](https://www.burnthechat.com/)
 [![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4a7bb0?style=flat-square)](#install)
 [![Ollama](https://img.shields.io/badge/runs%20offline-Ollama-5f8a5a?style=flat-square)](#run-it-fully-offline-with-ollama)
 [![License: MIT](https://img.shields.io/badge/license-MIT-d9a53a?style=flat-square)](LICENSE)
@@ -217,11 +217,11 @@ TAB-COURT/
 
 ## Built for Burn The Chat
 
-Tab Court is an entry in the **Wildcard (Playing with Fire)** track of [Burn The Chat](https://www.burnthechat.com/), the OpenUI buildathon.
+Tab Court is an entry in the **Application (Slow Burn)** track of [Burn The Chat](https://www.burnthechat.com/), the OpenUI buildathon.
 
-- **Originality:** tabs as defendants, a generated courtroom per tab, and a Clerk that strikes AI lies with a stamp
-- **Real demo:** it acts on your real browser (close, pin, bookmark, remind, reopen), and works offline with no key
-- **Audience reaction:** everyone has too many tabs, and watching them get charged with *Identity Theft* and burned into embers lands
+- **Usefulness:** everyone has too many tabs; Tab Court closes, pins, bookmarks and reminds for real, in one sitting
+- **Interface fit:** each tab gets a courtroom built for it (price, deadline, reading progress, duplicate), so the interface matches the decision
+- **UX polish:** streamed case files, 3D lobby, flip-to-source, burn animation, graveyard appeals, and an offline mode that works with no key
 
 ## License
 
