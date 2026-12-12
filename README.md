@@ -10,15 +10,15 @@ A Chrome extension where every open tab stands trial in a courtroom the AI build
 
 [![OpenUI](https://img.shields.io/badge/built%20with-OpenUI-ff6a1a?style=flat-square)](https://www.openui.com/)
 [![Burn The Chat](https://img.shields.io/badge/%23BurnTheChat-Application-c8321e?style=flat-square)](https://www.burnthechat.com/)
-[![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4a7bb0?style=flat-square)](#install)
+[![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4a7bb0?style=flat-square)](#install-in-one-minute)
 [![Ollama](https://img.shields.io/badge/runs%20offline-Ollama-5f8a5a?style=flat-square)](#run-it-fully-offline-with-ollama)
 [![License: MIT](https://img.shields.io/badge/license-MIT-d9a53a?style=flat-square)](LICENSE)
 
-[What it does](#what-it-does) · [Install](#install) · [AI setup](#choose-who-presides) · [Ollama](#run-it-fully-offline-with-ollama) · [How OpenUI powers it](#how-openui-powers-it) · [Troubleshooting](#troubleshooting)
+### ▶ [Try it now in your browser](https://redcode333.github.io/TAB-COURT/?play), one click, nothing to install
+
+[What it does](#what-it-does) · [Install](#install-in-one-minute) · [AI setup](#choose-who-presides) · [Ollama](#run-it-fully-offline-with-ollama) · [How OpenUI powers it](#how-openui-powers-it) · [Troubleshooting](#troubleshooting)
 
 <img src="docs/lobby.jpg" alt="The 3D courtroom lobby" width="100%" />
-
-🎬 **[Watch the 70-second demo](demo/story/v3/tab-court-demo-v3.mp4)**
 
 </div>
 
@@ -82,7 +82,21 @@ Click **⟨/⟩** on any case file and it flips over in 3D to show the exact Ope
 
 ---
 
-## Install
+## Try it in one click
+
+**[redcode333.github.io/TAB-COURT](https://redcode333.github.io/TAB-COURT/?play)** opens the real courtroom in any browser and starts a sample trial straight away: nine fake tabs, three planted lies for the Clerk to catch, every gavel working. Nothing to install, no key.
+
+## Install in one minute
+
+To put **your own** tabs on trial, add the extension. No Node, no build:
+
+1. Download **[tab-court-extension.zip](https://github.com/redcode333/TAB-COURT/releases/latest/download/tab-court-extension.zip)** and unzip it.
+2. Open `chrome://extensions`, turn on **Developer mode** (top right).
+3. Click **Load unpacked** and pick the unzipped folder. Pin Tab Court from the 🧩 menu.
+
+**Then it's one click forever:** click the 🔥 icon (or press **Alt+Shift+T**) and court is already in session with every open tab on trial. No key needed: the offline prosecutor presides until you add an AI.
+
+## Build from source
 
 **You need:** Google Chrome (or any Chromium browser) and [Node.js](https://nodejs.org) 18 or newer.
 
@@ -100,9 +114,9 @@ Then load it into Chrome:
 2. Turn on **Developer mode** (toggle, top right).
 3. Click **Load unpacked** and select the **`dist`** folder inside `TAB-COURT`.
 4. Click the puzzle icon 🧩 in the toolbar and pin **Tab Court**.
-5. Click the 🔥 icon. The courtroom opens in a new tab.
+5. Click the 🔥 icon (or Alt+Shift+T). The courtroom opens and the trial starts.
 
-> **Tip:** start with **Watch a sample trial**. It runs on fake tabs, so nothing real closes.
+`npm run build` also writes `dist-web/`, the same courtroom as a web page. Every push to `main` deploys it to GitHub Pages and attaches a fresh `tab-court-extension.zip` to the latest release ([`.github/workflows/ship.yml`](.github/workflows/ship.yml)).
 
 **Updating:** after `git pull`, run `npm run build` again and click ↻ on Tab Court in `chrome://extensions`.
 
@@ -219,9 +233,9 @@ TAB-COURT/
 
 Tab Court is an entry in the **Application (Slow Burn)** track of [Burn The Chat](https://www.burnthechat.com/), the OpenUI buildathon.
 
-- **Usefulness:** everyone has too many tabs; Tab Court closes, pins, bookmarks and reminds for real, in one sitting
-- **Interface fit:** each tab gets a courtroom built for it (price, deadline, reading progress, duplicate), so the interface matches the decision
-- **UX polish:** streamed case files, 3D lobby, flip-to-source, burn animation, graveyard appeals, and an offline mode that works with no key
+- **Originality:** tabs as defendants, a generated courtroom per tab, and a Clerk that strikes AI lies with a stamp
+- **Real demo:** it acts on your real browser (close, pin, bookmark, remind, reopen), and works offline with no key
+- **Audience reaction:** everyone has too many tabs, and watching them get charged with *Identity Theft* and burned into embers lands
 
 ## License
 

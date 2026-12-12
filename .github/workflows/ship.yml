@@ -1,0 +1,35 @@
+# On every push to main: test, build, publish the web courtroom to GitHub Pages,
+# and attach a ready-to-load extension zip to the "latest" release.
+name: Ship Tab Court
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+      - name: Package the extension
+        run: cd dist && zip -qr ../tab-court-extension.zip .
+      - name: Publish release "latest"
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest tab-court-extension.zip --title "Tab Court (latest build)" \
+            --notes "Unzip, open chrome://extensions, turn on Developer mode, Load unpacked, pick the folder. Then click the gavel or press Alt+Shift+T."
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist-web }
+      - id: deploy
+        uses: actions/deploy-pages@v4

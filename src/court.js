@@ -522,13 +522,23 @@ async function initLobby() {
   } else {
     $("tab-count").textContent = "9";
     $("lobby-eyebrow").textContent = "Demo courtroom";
-    $("btn-convene").textContent = "🔨 Start the sample trial";
-    $("btn-sample").hidden = true;
+    $("btn-convene").textContent = "🔨 Start the trial";
+    $("btn-sample").textContent = "⬇ Put your own tabs on trial";
+    $("btn-sample").onclick = () => window.open(EXTENSION_URL, "_blank");
     buildOrbit(sampleDocket().docket.map((d) => d.title));
   }
   $("tagline").textContent = "Every tab gets a trial. You're the judge. The guilty burn.";
   refreshModeNote();
 }
 
-initLobby();
+const EXTENSION_URL = "https://github.com/redcode333/TAB-COURT#install-in-one-minute";
+
+// One click, boom: the toolbar button opens court.html?auto=1, and a shared link can use ?play.
+const AUTO = new URLSearchParams(location.search);
+initLobby().then(() => {
+  if (AUTO.has("auto") || AUTO.has("play")) {
+    history.replaceState(null, "", location.pathname);
+    setTimeout(() => slamThen(() => convene({ sample: !hasChrome })), 700);
+  }
+});
 loadGraves();
